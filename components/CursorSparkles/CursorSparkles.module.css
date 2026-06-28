@@ -1,0 +1,44 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cursorGlow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+  transition: transform 0.12s ease-out;
+}
+
+.sparkle {
+  position: fixed;
+  margin: -50% 0 0 -50%;
+  animation: sparkleFloat var(--duration, 800ms) ease-out forwards;
+}
+
+.sparkle::before, .sparkle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  box-shadow: 0 0 5px currentColor;
+}
+
+.sparkle::before { width: 100%; height: 22%; transform: translate(-50%, -50%); }
+.sparkle::after { width: 22%; height: 100%; transform: translate(-50%, -50%); }
+
+@keyframes sparkleFloat {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  20% { opacity: 1; transform: translate(calc(var(--drift-x) * 0.2), calc(var(--drift-y) * 0.2)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--drift-x), var(--drift-y)) scale(0.2); }
+}

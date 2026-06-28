@@ -1,0 +1,215 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.overlayExiting {
+  animation: overlayFadeOut 0.8s ease forwards;
+}
+
+@keyframes overlayFadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(30, 10, 60, 0.85), rgba(5, 5, 16, 0.97));
+  backdrop-filter: blur(8px);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.6;
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+.cursorSparkle {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde68a, transparent);
+  pointer-events: none;
+  z-index: 10;
+  animation: sparkleFade 0.6s ease forwards;
+}
+
+@keyframes sparkleFade {
+  to { opacity: 0; transform: scale(0); }
+}
+
+.particleContainer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust {
+  position: absolute;
+  border-radius: 50%;
+  animation: dustFloat var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.dustSpiral {
+  animation-name: dustSpiral;
+}
+
+@keyframes dustFloat {
+  0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+  50% { transform: translateY(-40px) translateX(var(--drift)); opacity: 0.9; }
+}
+
+@keyframes dustSpiral {
+  0% { transform: rotate(0deg) translateX(20px) rotate(0deg); opacity: 0.4; }
+  100% { transform: rotate(360deg) translateX(20px) rotate(-360deg); opacity: 0.8; }
+}
+
+.swirlRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  pointer-events: none;
+}
+
+.swirlOuter {
+  width: 320px;
+  height: 320px;
+  animation: swirlCW 12s linear infinite;
+}
+
+.swirlInner {
+  width: 200px;
+  height: 200px;
+  animation: swirlCCW 8s linear infinite;
+}
+
+.swirlExit {
+  animation: swirlShrink 0.8s ease forwards;
+}
+
+@keyframes swirlCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes swirlCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes swirlShrink {
+  to { transform: scale(0); opacity: 0; }
+}
+
+.orbContainer {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbExit {
+  animation: orbPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes orbPop {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.orbBorder {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(192, 132, 252, 0.6);
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+.orbCore {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 132, 252, 0.8), rgba(124, 58, 237, 0.4));
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.6);
+}
+
+.orbInnerPulse {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(103, 232, 249, 0.3), transparent 70%);
+  animation: orbPulse 1.5s ease-in-out infinite reverse;
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.textBlock {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 90%;
+  max-width: 480px;
+}
+
+.phaseText {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 600;
+  color: #f0eeff;
+  margin-bottom: 8px;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.phaseVisible { opacity: 1; transform: translateY(0); }
+.phaseHidden { opacity: 0; transform: translateY(8px); }
+
+.subText {
+  font-size: 13px;
+  color: var(--overlay-subtext);
+  margin-bottom: 16px;
+}
+
+.progressTrack {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
+  border-radius: 99px;
+  transition: width 0.1s linear;
+}

@@ -1,0 +1,400 @@
+/* Outer slot: fan/spread positioning only — never hover-reset */
+.cardSlot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: -90px;
+  width: 180px;
+  height: 240px;
+  transform-origin: center bottom;
+  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.cardSlot .card {
+  pointer-events: auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent 30%, rgba(192, 132, 252, 0.5), rgba(34, 211, 238, 0.4), transparent 70%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cardSlot:hover .card::before,
+.cardSlot:focus-within .card::before { opacity: 1; }
+
+.cardSlot:hover .card,
+.cardSlot:focus-within .card {
+  transform: translateY(-14px) scale(1.04);
+  box-shadow: 0 28px 60px rgba(124, 58, 237, 0.35);
+}
+
+.cardSlot:active .card {
+  transform: translateY(-10px) scale(1.01);
+  transition-duration: 0.12s;
+}
+
+.cardSlot:hover,
+.cardSlot:focus-within { z-index: 10; }
+
+/* Fan layout */
+.cardFan0 { transform: rotate(-12deg) translateX(-72px) scale(0.9) translateZ(0); z-index: 1; }
+.cardFan1 { transform: rotate(0deg) translateY(-8px) scale(1) translateZ(0); z-index: 3; }
+.cardFan2 { transform: rotate(12deg) translateX(72px) scale(0.9) translateZ(0); z-index: 2; }
+
+.cardFan.cardEnter { animation: fanDeal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.cardFan0.cardEnter { animation-delay: 0ms; }
+.cardFan1.cardEnter { animation-delay: 80ms; }
+.cardFan2.cardEnter { animation-delay: 160ms; }
+
+@keyframes fanDeal {
+  from { opacity: 0; transform: rotate(0deg) translateY(32px) scale(0.82) translateZ(0); }
+  to { opacity: 1; }
+}
+
+.cardFan0.cardEnter { animation-name: fanDeal0; }
+.cardFan1.cardEnter { animation-name: fanDeal1; }
+.cardFan2.cardEnter { animation-name: fanDeal2; }
+
+@keyframes fanDeal0 {
+  from { opacity: 0; transform: rotate(-12deg) translateX(-72px) translateY(28px) scale(0.75) translateZ(0); }
+  to { opacity: 1; transform: rotate(-12deg) translateX(-72px) scale(0.9) translateZ(0); }
+}
+@keyframes fanDeal1 {
+  from { opacity: 0; transform: translateY(24px) scale(0.75) translateZ(0); }
+  to { opacity: 1; transform: rotate(0deg) translateY(-8px) scale(1) translateZ(0); }
+}
+@keyframes fanDeal2 {
+  from { opacity: 0; transform: rotate(12deg) translateX(72px) translateY(28px) scale(0.75) translateZ(0); }
+  to { opacity: 1; transform: rotate(12deg) translateX(72px) scale(0.9) translateZ(0); }
+}
+
+/* Spread layout — anchor top so labels aren't clipped by prompt panel */
+.cardSpread {
+  width: 165px;
+  height: 220px;
+  margin-left: -82px;
+  bottom: auto;
+  top: 0;
+}
+
+.cardSpread0 { transform: rotate(-16deg) translateX(-112px) translateY(2px) scale(0.88) translateZ(0); z-index: 1; }
+.cardSpread1 { transform: rotate(-6deg) translateX(-38px) translateY(-4px) scale(0.92) translateZ(0); z-index: 2; }
+.cardSpread2 { transform: rotate(6deg) translateX(38px) translateY(-4px) scale(0.92) translateZ(0); z-index: 3; }
+.cardSpread3 { transform: rotate(16deg) translateX(112px) translateY(2px) scale(0.88) translateZ(0); z-index: 4; }
+
+.cardSpread.cardEnter { animation: spreadDeal 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.cardSpread0.cardEnter { animation-delay: 0ms; animation-name: spreadDeal0; }
+.cardSpread1.cardEnter { animation-delay: 70ms; animation-name: spreadDeal1; }
+.cardSpread2.cardEnter { animation-delay: 140ms; animation-name: spreadDeal2; }
+.cardSpread3.cardEnter { animation-delay: 210ms; animation-name: spreadDeal3; }
+
+@keyframes spreadDeal0 {
+  from { opacity: 0; transform: rotate(0deg) translateX(0) translateY(40px) scale(0.78) translateZ(0); }
+  to { opacity: 1; transform: rotate(-16deg) translateX(-112px) translateY(2px) scale(0.88) translateZ(0); }
+}
+@keyframes spreadDeal1 {
+  from { opacity: 0; transform: rotate(0deg) translateX(0) translateY(40px) scale(0.78) translateZ(0); }
+  to { opacity: 1; transform: rotate(-6deg) translateX(-38px) translateY(-4px) scale(0.92) translateZ(0); }
+}
+@keyframes spreadDeal2 {
+  from { opacity: 0; transform: rotate(0deg) translateX(0) translateY(40px) scale(0.78) translateZ(0); }
+  to { opacity: 1; transform: rotate(6deg) translateX(38px) translateY(-4px) scale(0.92) translateZ(0); }
+}
+@keyframes spreadDeal3 {
+  from { opacity: 0; transform: rotate(0deg) translateX(0) translateY(40px) scale(0.78) translateZ(0); }
+  to { opacity: 1; transform: rotate(16deg) translateX(112px) translateY(2px) scale(0.88) translateZ(0); }
+}
+
+.cardLoading { animation: cardLoadPulse 2.4s ease-in-out infinite; }
+
+@keyframes cardLoadPulse {
+  0%, 100% { box-shadow: 0 12px 32px rgba(124, 58, 237, 0.15); }
+  50% { box-shadow: 0 16px 40px rgba(6, 182, 212, 0.2); }
+}
+
+.softBorder {
+  position: absolute;
+  inset: -1px;
+  border-radius: 21px;
+  background: linear-gradient(145deg, rgba(192, 132, 252, 0.45), rgba(34, 211, 238, 0.35), rgba(192, 132, 252, 0.25));
+  z-index: 0;
+  opacity: 0.7;
+  animation: borderBreathe 2.4s ease-in-out infinite;
+}
+
+.softBorder::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 20px;
+  background: var(--bg-glass);
+}
+
+@keyframes borderBreathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.loadingGlow {
+  position: absolute;
+  inset: 2px;
+  border-radius: 18px;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(124, 58, 237, 0.12), transparent 70%);
+  animation: glowBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes glowBreathe {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.03); }
+}
+
+.skeletonShimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 20px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.07) 45%, rgba(192, 132, 252, 0.14) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: shimmerSweep 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.imageLoading {
+  background: linear-gradient(160deg, var(--bg-secondary), rgba(124, 58, 237, 0.1));
+}
+
+.progressRing {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+}
+
+.progressRing svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.progressTrack { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 2.5; }
+
+.progressFill {
+  fill: none;
+  stroke: var(--accent-violet);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 94;
+  transition: stroke-dashoffset 0.2s ease;
+}
+
+.progressPct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.imageArea {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 36px);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.image { object-fit: cover; }
+
+.imageReveal { animation: imageDevelop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes imageDevelop {
+  0% { opacity: 0; filter: blur(10px) brightness(1.35); transform: scale(1.06); }
+  55% { opacity: 0.85; filter: blur(2px) brightness(1.08); }
+  100% { opacity: 1; filter: blur(0) brightness(1); transform: scale(1); }
+}
+
+.revealBloom {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(255, 255, 255, 0.55), rgba(192, 132, 252, 0.12) 45%, transparent 72%);
+  animation: bloomFade 0.85s ease-out forwards;
+}
+
+@keyframes bloomFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--skeleton-base), var(--skeleton-shine));
+}
+
+.actions {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(10, 10, 25, 0.82);
+  backdrop-filter: blur(12px);
+  border-radius: 99px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+
+.cardSlot:hover .actions,
+.cardSlot:focus-within .actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.actionPrimary { background: rgba(124, 58, 237, 0.45); color: #fff; }
+.actionPrimary:hover { background: rgba(124, 58, 237, 0.7); }
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.actionBtn:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+.actionActive { color: var(--accent-pink); }
+
+.labelBar {
+  padding: 8px 12px;
+  background: var(--bg-glass);
+  border-top: 1px solid var(--border-glass);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.videoBadge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(10, 10, 25, 0.72);
+  color: #fff;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Mobile-first responsive (320px+) ── */
+
+@media (max-width: 479px) {
+  .cardSlot { width: 132px; height: 176px; margin-left: -66px; }
+  .cardSpread {
+    width: 118px;
+    height: 158px;
+    margin-left: -59px;
+  }
+  .cardSpread0 { transform: rotate(-14deg) translateX(-62px) scale(0.86) translateZ(0); }
+  .cardSpread1 { transform: rotate(-5deg) translateX(-21px) translateY(-3px) scale(0.9) translateZ(0); }
+  .cardSpread2 { transform: rotate(5deg) translateX(21px) translateY(-3px) scale(0.9) translateZ(0); }
+  .cardSpread3 { transform: rotate(14deg) translateX(62px) scale(0.86) translateZ(0); }
+  .cardFan0 { transform: rotate(-10deg) translateX(-52px) scale(0.88) translateZ(0); }
+  .cardFan1 { transform: rotate(0deg) translateY(-6px) scale(0.95) translateZ(0); }
+  .cardFan2 { transform: rotate(10deg) translateX(52px) scale(0.88) translateZ(0); }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .cardSlot { width: 148px; height: 198px; margin-left: -74px; }
+  .cardSpread {
+    width: 130px;
+    height: 174px;
+    margin-left: -65px;
+  }
+  .cardSpread0 { transform: rotate(-15deg) translateX(-72px) scale(0.87) translateZ(0); }
+  .cardSpread1 { transform: rotate(-6deg) translateX(-24px) translateY(-4px) scale(0.91) translateZ(0); }
+  .cardSpread2 { transform: rotate(6deg) translateX(24px) translateY(-4px) scale(0.91) translateZ(0); }
+  .cardSpread3 { transform: rotate(15deg) translateX(72px) scale(0.87) translateZ(0); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cardSpread0 { transform: rotate(-17deg) translateX(-110px) translateY(3px) scale(0.88) translateZ(0); }
+  .cardSpread3 { transform: rotate(17deg) translateX(110px) translateY(3px) scale(0.88) translateZ(0); }
+}
+
+@media (min-width: 1280px) {
+  .cardSlot { width: 185px; height: 246px; margin-left: -92px; }
+  .cardSpread {
+    width: 160px;
+    height: 212px;
+    margin-left: -80px;
+  }
+}
